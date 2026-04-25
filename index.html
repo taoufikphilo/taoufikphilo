@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathCollège — Prototype UI/UX</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1 id="app-title">MathCollège</h1>
+        <p class="subtitle" id="app-subtitle">Prototype basé sur les specs UI/UX v1.1</p>
+      </div>
+      <div class="controls">
+        <button class="chip active" data-role="student">Élève</button>
+        <button class="chip" data-role="teacher">Enseignant</button>
+        <button class="chip" id="lang-toggle">FR / AR</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid two" id="student-view">
+        <article class="card" id="screen-dashboard">
+          <h2>Accueil — Dashboard élève</h2>
+          <div class="profile">
+            <div class="avatar">TM</div>
+            <div>
+              <p class="name">Taoufik M. · 2AC</p>
+              <div class="xp"><span style="width: 64%"></span></div>
+              <p class="muted">Niveau 6 — 640 / 1000 XP</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div><strong id="series-count">28</strong><span>Séries</span></div>
+            <div><strong id="success-rate">74%</strong><span>Réussite</span></div>
+            <div><strong id="streak-count">9</strong><span>Streak</span></div>
+          </div>
+
+          <h3>Chapitres</h3>
+          <div class="chapter-list" id="chapter-list">
+            <button class="chapter good" data-chapter="Geometrie">Géométrie <small>2AC</small></button>
+            <button class="chapter medium" data-chapter="Algebre">Algèbre <small>2AC</small></button>
+            <button class="chapter warn" data-chapter="Fractions">Fractions <small>1AC</small></button>
+            <button class="chapter weak" data-chapter="Trigonometrie">Trigonométrie <small>3AC</small></button>
+          </div>
+
+          <nav class="bottom-nav" id="bottom-nav">
+            <a class="active" data-tab="dashboard">Accueil</a>
+            <a data-tab="exercise">Exercices</a>
+            <a data-tab="progress">Progrès</a>
+            <a data-tab="settings">Réglages</a>
+          </nav>
+        </article>
+
+        <article class="card" id="screen-exercise">
+          <h2>Exercice — QCM interactif</h2>
+          <div class="exercise-head">
+            <p id="chapter-title">Chapitre : Géométrie · Question 1/5</p>
+            <div class="progress"><span id="exercise-progress" style="width: 20%"></span></div>
+          </div>
+
+          <svg class="figure" viewBox="0 0 220 140" role="img" aria-label="Triangle avec angle">
+            <polygon points="20,120 110,20 200,120" fill="#EEEDFE" stroke="#534AB7" stroke-width="3" />
+            <circle cx="110" cy="20" r="4" fill="#1D9E75" />
+            <text x="100" y="16" font-size="12" fill="#1A1A1A">A</text>
+            <text x="10" y="132" font-size="12" fill="#1A1A1A">B</text>
+            <text x="200" y="132" font-size="12" fill="#1A1A1A">C</text>
+            <text x="90" y="62" font-size="11" fill="#534AB7">∠A = 50°</text>
+          </svg>
+
+          <p class="question" id="question-text">La somme des angles d'un triangle est :</p>
+          <div class="answers" id="answers"></div>
+          <div class="exercise-actions">
+            <button class="cta" id="validate">Valider</button>
+            <button class="chip next" id="next-question">Question suivante</button>
+          </div>
+          <p class="feedback" id="feedback">Sélectionne une réponse puis valide.</p>
+        </article>
+
+        <article class="card" id="screen-progress">
+          <h2>Progression élève</h2>
+          <div class="ring-wrap">
+            <div class="ring"><span>74%</span></div>
+            <p>+6% vs semaine précédente</p>
+          </div>
+
+          <h3>Maîtrise par chapitre</h3>
+          <div class="bars">
+            <p>Géométrie <span>82%</span></p><div class="bar"><i style="width:82%"></i></div>
+            <p>Algèbre <span>71%</span></p><div class="bar"><i style="width:71%"></i></div>
+            <p>Statistiques <span>63%</span></p><div class="bar"><i style="width:63%"></i></div>
+            <p>Fractions <span>48%</span></p><div class="bar"><i style="width:48%"></i></div>
+          </div>
+
+          <h3>Badges</h3>
+          <div class="badges">
+            <span>🏅 Série parfaite</span>
+            <span>⚡ Rapidité</span>
+            <span>📐 100% Géométrie</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" id="teacher-view" hidden>
+        <article class="card">
+          <h2>Dashboard classe — 2APIC</h2>
+          <div class="stats teacher-stats">
+            <div><strong>28</strong><span>Élèves actifs</span></div>
+            <div><strong>74%</strong><span>Réussite</span></div>
+            <div><strong>5</strong><span>En difficulté</span></div>
+            <div><strong>142</strong><span>Séries</span></div>
+          </div>
+
+          <h3>Suivi individuel</h3>
+          <table>
+            <thead>
+              <tr><th>Élève</th><th>Niveau</th><th>Score</th><th>Statut</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Amine M.</td><td>Niv.7</td><td>83%</td><td class="ok">🟢 En avance</td></tr>
+              <tr><td>Yasmine H.</td><td>Niv.6</td><td>79%</td><td class="ok">🟢 Bon rythme</td></tr>
+              <tr><td>Nadia K.</td><td>Niv.4</td><td>55%</td><td class="warn-text">🟡 À surveiller</td></tr>
+              <tr><td>Karim B.</td><td>Niv.2</td><td>32%</td><td class="bad">🔴 En difficulté</td></tr>
+            </tbody>
+          </table>
+
+          <div class="actions">
+            <button class="chip teacher-action" data-action="pdf">Exporter PDF</button>
+            <button class="chip teacher-action" data-action="csv">Exporter CSV</button>
+            <button class="chip teacher-action" data-action="suggestions">Suggestions ciblées</button>
+          </div>
+          <p class="feedback" id="teacher-feedback">Choisis une action pour tester les boutons du mode enseignant.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
