@@ -1,10 +1,26 @@
-- 👋 Hi, I’m @taoufikphilo
-- 👀 I’m interested in game developpement...
-- 🌱 I’m currently learning unity 3D..
-- 💞️ I’m looking to collaborate on 2D game dev...
-- 📫 How to reach me "karroutaoufik@gmail.com"...
+# MathCollège — Prototype UI/UX
 
-<!---
-taoufikphilo/taoufikphilo is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+Ce dépôt contient un prototype web simple (HTML/CSS/JS) basé sur ton document **MathCollège — Spécifications UI/UX v1.1**.
+
+## Ce qui fonctionne maintenant
+
+- QCM **chaîné** par chapitre (plusieurs questions, bouton "Question suivante")
+- Boutons de chapitres qui chargent leurs propres séries de questions
+- Navigation basse élève (Accueil / Exercices / Progrès)
+- Boutons d'actions enseignant (PDF / CSV / Suggestions) avec feedback visuel
+- Bascule de rôle **Élève / Enseignant**
+- Bascule langue **FR / AR** (avec direction RTL)
+
+## Lancer localement
+
+```bash
+python3 -m http.server 8080
+```
+
+Puis ouvrir: `http://localhost:8080`
+
+## Fichiers
+
+- `index.html` — structure UI
+- `styles.css` — styles et palette
+- `app.js` — interactions et logique QCM
